@@ -61,6 +61,11 @@ def problems_with(line: str) -> list[str]:
         faults.append("line spans more than one line")
     if line != line.strip():
         faults.append("line has leading or trailing whitespace")
+    if not any(ch.isalpha() for ch in line):
+        # A line of pure punctuation passes the sealed gate's "not only
+        # whitespace" test but is not a line anyone would send their
+        # younger self; refuse it here instead of shipping it.
+        faults.append("line contains no letters")
     return faults
 
 
